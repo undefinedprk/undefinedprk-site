@@ -2,32 +2,21 @@
 <html>
   <style>
     body {
-      background: linear-gradient(gold, hotpink, midnightblue);
+      background: linear-gradient(#719db1 20%, #f7f7f7);
       min-height:100vh;
-      font-family: "Courier New";
+      font-family: "Trebuchet MS";
       max-width: 600px;
       margin: 0 auto;
       padding: 0 20px;
+      a {color: #2f4149}
+      a:hover {color:#D0BEB6}
+      a:visited {color:#d4f7ff}
     }
-    .christmas {display: flex;
-                align-items:center;
-                gap;50px;
-               }
-    .christmas video {width: 38%;
-                     }
-    .rainbow {font-size: 8vw;
-    font-family: Impact, sans-serif;
-    text-align: center;
-    flex: 1;
-    background: linear-gradient(to right,
-      red, gold, lime, blue, purple, hotpink, red);
-    background-clip: text;
-    color: transparent;}
   </style>
 
   
   <head>
-    <title>Joy's Website!!!</title>
+    <title>Joy Park</title>
   </head>
 
   
@@ -35,23 +24,13 @@
   <h1> Joy's Website</h1>
     <p>
     Welcome to Joy's website!<br>
+    Today is <span id="today"></span><br>
     Math @ GSU, Cellist @ GSU's Symphony Orchestra and Quartets.<br>
     Email: <a href="mailto:jmpark.928@gmail.com">jmpark.928@gmail.com</a><br>
     <a href="https://www.linkedin.com/in/mijeong-park928/">linkedin</a><br>
     <a href="https://www.instagram.com/undefined.prk/">Instagram</a><br>
     </p>
-<hr>
-    <div class="christmas">
-  <video src="videos/christmas_is_in_a_week.mp4" alt="CHIRSTMAS IS IN A WEEK" height = "600" controls loop playsinline>
-  </video>
-      <h2 class="rainbow">
-        CHRISTMAS<br>
-        IS IN A<br>
-        WEEK
-      </h2>
-    </div>
 
-  <hr>
   <details><summary><strong>Things I like</strong></summary>
   <ul>
     <li>Tchaikovsky</li>
@@ -97,5 +76,9 @@
       <li>Read more books!!!</li>
       <li>Be a math nerd</li>
     </ul>
+<script>
+  var today = new Date()
+  document.getElementById('today').textContent = today.toDateString()
+</script>
   </body>
 </html>

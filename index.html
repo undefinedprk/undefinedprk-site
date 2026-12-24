@@ -30,6 +30,9 @@
     <a href="https://www.linkedin.com/in/mijeong-park928/">linkedin</a><br>
     <a href="https://www.instagram.com/undefined.prk/">Instagram</a><br>
     </p>
+  <p><img src = "images/hachiware.png" alt="Hachiware" width="100" onclick="PetHachi()"></p>
+  <p>Hachiware pets: <span id="pet-count">0</span></p>
+  <p id="cat-mood"></p>
 
   <details><summary><strong>Things I like</strong></summary>
   <ul>
@@ -69,16 +72,73 @@
   <h2>Bucket list</h2>
     <ul>
       <li>Get Pelikan M800 Fountain Pen - Cream Blue</li>
-      <img src="images/pelikan_m800.png" atl="Pelikan m800 Cream Blue" width="120">
+      <img src="images/pelikan_m800.png" alt="Pelikan m800 Cream Blue" width="120">
       <li>Learn graphic design</li>
       <li>Play Dvorak's Cello Concerto</li>
       <li>Saint Saens's Cello Concerto No. 1</li>
       <li>Read more books!!!</li>
       <li>Be a math nerd</li>
     </ul>
-<script>
+  <button onclick="randomMusic()">Random Music</button>
+  <a id="music-link" target="_blank">
+    <img id="album" width="250" alt="">
+  </a>
+  <script>
+<!--date-->
   var today = new Date()
   document.getElementById('today').textContent = today.toDateString()
-</script>
+<!--hachiware-->
+  var pets = 0
+  function PetHachi() {
+    pets = pets + 1
+    if (pets >=1) {
+      document.getElementById('cat-mood').textContent = "Oi!"
+    }
+    if (pets >=10) {
+      document.getElementById('cat-mood').textContent = "뭐야 뭐야??"
+    }
+    document.getElementById('pet-count').textContent = pets
+  }
+<!--music recommendation-->
+  var musics = [
+    {
+      image: "images/music_recommendation/liszt_liebestraum.png",
+      link: "https://open.spotify.com/track/2u9VGZmVz7Rm01SfDgzcfA?si=0f0e8227ed354e4d"
+    },
+    {
+      image: "images/music_recommendation/mendelssohn_cello_sonata_1.jpg",
+      link: "https://open.spotify.com/track/6hDPCALveENh1vLpOsNhDa?si=67389a4af1354a71"
+    },
+    {
+      image: "images/music_recommendation/pajama_parties_no_uta.png",
+      link: "https://open.spotify.com/track/5Ib1t97cXrwpc7EWpiUzgZ?si=c92497a3cd514d47"
+    },
+    {
+      image: "images/music_recommendation/prokofiev_piano_concerto_no3_3.jpg",
+      link: "https://open.spotify.com/track/4rq6SB2AUg6hquNydWdcSM?si=5a09a5fc24ba4c91"
+    },
+    {
+      image: "images/music_recommendation/rachmaninoff_piano_concerto_1_1.png",
+      link: "https://open.spotify.com/track/7fARzvJFNytdLGZ2ZCC8vC?si=7e3114ab37464f3c"
+    },
+    {
+      image: "images/music_recommendation/shostakovich_cello_concerto_no1_1.png",
+      link: "https://open.spotify.com/track/3TdUEtj5N3lntNaqLgz3GN?si=648d6d4f97a147ac"
+    },
+    {
+      image: "images/music_recommendation/sibelius_op75_5.jpg",
+      link: "https://open.spotify.com/track/5gA69lYP3nCULBTdL3quJO?si=7d53d9b6353847ec"
+    },
+    {
+      image: "images/music_recommendation/smetana_piano_trio_3.png",
+      link: "https://open.spotify.com/track/6m1jaApHrpTakRxb1PLKzw?si=95d230f9c57b4bcb"
+    }
+  ]
+  function randomMusic() {
+  var music = musics[Math.floor(Math.random() * musics.length)]
+  document.getElementById("album").src = music.image
+  document.getElementById("music-link").href = music.link
+  }
+  </script>
   </body>
 </html>
